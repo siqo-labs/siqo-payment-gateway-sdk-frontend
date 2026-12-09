@@ -10,7 +10,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html"><strong>SIQO</strong> Integrations</a>
+      <a class="brand" href="index.html"><img src="siqo-logo.svg" alt="SIQO" width="96" height="25"> Integrations</a>
       <nav aria-label="Integration guides">
         <a href="woocommerce.html">WooCommerce</a>
         <a href="shopify.html">Shopify</a>
@@ -24,8 +24,8 @@
       <p class="lede">Create a payment from your backend, redirect the buyer, and confirm the order after SIQO reports payment.</p>
 
       <h2 id="requirements">Before you start</h2>
-      <p>Get an API key and secret from <a href="https://web-sandbox.siqo-stg.space">SIQO Business sandbox</a>. Set <code>SIQO_API_KEY</code> and <code>SIQO_API_SECRET</code> in your backend environment. Set <code>SIQO_ORDER_ID</code> to a unique reference for your test order. Reuse that reference if you retry the same checkout attempt.</p>
-      <p>These examples use 100 MYR and USDT on Tron. Use a currency and cryptocurrency network enabled for your sandbox account.</p>
+      <p>Get an API key and secret from <a href="https://web-sandbox.siqo-stg.space">SIQO Business staging</a>. Set <code>SIQO_API_KEY</code> and <code>SIQO_API_SECRET</code> in your backend environment. Set <code>SIQO_ORDER_ID</code> to a unique reference for your test order. Reuse that reference if you retry the same checkout attempt.</p>
+      <p>These examples send 100 MYR and USDT on Tron to the staging API. Use a currency and cryptocurrency network enabled for your staging account.</p>
 
       <h2 id="node">Node.js</h2>
       <p>Requires Node.js 18 or later. Save the tarball in your backend project and install it with npm.</p>
@@ -43,6 +43,7 @@ const siqo = new SiqoClient({
   apiKey: SIQO_API_KEY,
   apiSecret: SIQO_API_SECRET,
   environment: "sandbox",
+  baseUrl: "https://paymentgateway.siqo-stg.space",
 });
 
 const payment = await siqo.payments.create({
@@ -90,6 +91,7 @@ $siqo = new SiqoClient([
     'apiKey' =&gt; $apiKey,
     'apiSecret' =&gt; $apiSecret,
     'environment' =&gt; 'sandbox',
+    'baseUrl' =&gt; 'https://paymentgateway.siqo-stg.space',
 ]);
 
 $payment = $siqo-&gt;payments-&gt;create([
@@ -110,11 +112,11 @@ echo $payment['paymentPageUrl'], PHP_EOL;</code></pre>
         <li>Verify the raw request body and headers with <code>Webhook.constructEvent</code> in Node.js or <code>Webhook::constructEvent</code> in PHP. Reject invalid signatures and handle duplicate <code>eventId</code> values once.</li>
         <li>Retrieve the payment using the event’s payment ID. Confirm the payment and order references, requested fiat amount, currency, and status before updating the order. For your first test, mark the order paid when the verified payment status is <strong>Completed</strong>.</li>
       </ol>
-      <p>Expect the hosted checkout URL from the example, followed by a verified payment and one paid order after completing the sandbox flow. Your return page can show the order status from your backend.</p>
+      <p>Expect a hosted checkout URL, followed by a verified payment and one paid order after completing the staging flow. Your return page can show the order status from your backend.</p>
 
       <h2 id="troubleshoot">Troubleshoot</h2>
       <ul>
-        <li>If SIQO rejects authentication, check that both keys are from the sandbox account.</li>
+        <li>If SIQO rejects authentication, check that both keys are from the staging account.</li>
         <li>If payment creation fails for an asset or currency, check the assets and currencies available to that account.</li>
         <li>If webhook verification fails, check the signing secret and make sure the handler uses the original body bytes before JSON parsing.</li>
       </ul>
@@ -131,6 +133,6 @@ echo $payment['paymentPageUrl'], PHP_EOL;</code></pre>
       </ul>
     </aside>
   </main>
-  <footer class="footer"><div class="wrap">SIQO Payment Gateway</div></footer>
+  <footer class="footer"><div class="wrap">Powered by <img src="siqo-logo.svg" alt="SIQO" width="64" height="17"></div></footer>
 </body>
 </html>

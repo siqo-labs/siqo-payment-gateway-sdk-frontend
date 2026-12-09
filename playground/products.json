@@ -1,0 +1,38 @@
+[
+  {
+    "sku": "SIQO-DEMO-01",
+    "handle": "siqo-demo-01-desk-mat",
+    "name": "Desk Mat",
+    "description": "A graphite desk mat with a woven surface and stitched edges.",
+    "nameZh": "桌垫",
+    "descriptionZh": "石墨灰桌垫，采用编织表面与缝线包边。",
+    "price": "19.00",
+    "image": "desk-mat.webp",
+    "alt": "Graphite woven desk mat with stitched edges",
+    "altZh": "带缝线包边的石墨灰编织桌垫"
+  },
+  {
+    "sku": "SIQO-DEMO-02",
+    "handle": "siqo-demo-02-travel-pouch",
+    "name": "Travel Pouch",
+    "description": "A black ripstop pouch with a coral zipper pull for small essentials.",
+    "nameZh": "旅行收纳包",
+    "descriptionZh": "黑色防撕裂收纳包，配有珊瑚红拉链头，可收纳随身小物。",
+    "price": "29.00",
+    "image": "travel-pouch.webp",
+    "alt": "Black ripstop travel pouch with a coral zipper pull",
+    "altZh": "带珊瑚红拉链头的黑色防撕裂旅行收纳包"
+  },
+  {
+    "sku": "SIQO-DEMO-03",
+    "handle": "siqo-demo-03-insulated-bottle",
+    "name": "Insulated Bottle",
+    "description": "A black insulated stainless-steel bottle with a screw cap and coral accent.",
+    "nameZh": "保温水瓶",
+    "descriptionZh": "黑色不锈钢保温水瓶，配有旋盖与珊瑚红饰圈。",
+    "price": "39.00",
+    "image": "insulated-bottle.webp",
+    "alt": "Black insulated stainless-steel bottle with a coral accent by the cap",
+    "altZh": "瓶盖旁带珊瑚红饰圈的黑色不锈钢保温水瓶"
+  }
+]

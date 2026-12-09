@@ -1,0 +1,66 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": { "networking": true },
+  "login": true,
+  "landingPage": "/wp-admin/plugin-install.php?tab=upload",
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/packages/siqo-test-shop-0.2.0.zip"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "defineWpConfigConsts",
+      "consts": {
+        "SIQO_PAYMENT_GATEWAY_FORCE_ENVIRONMENT": "sandbox",
+        "SIQO_PAYMENT_GATEWAY_BASE_URL": "https://paymentgateway.siqo-stg.space"
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "permalink_structure": "/%postname%/",
+        "woocommerce_currency": "MYR",
+        "woocommerce_default_country": "MY",
+        "woocommerce_coming_soon": "no",
+        "woocommerce_onboarding_profile": { "skipped": true },
+        "blogname": "SIQO Test Shop"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/products.php",
+      "data": {
+        "resource": "url",
+        "url": "https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/playground/products.php"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/products.json",
+      "data": {
+        "resource": "url",
+        "url": "https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/playground/products.json"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\n\nWC_Install::create_pages();\n\n$zone = new WC_Shipping_Zone();\n$zone->set_zone_name('Malaysia');\n$zone->add_location('MY', 'country');\n$zone->save();\n$zone->add_shipping_method('free_shipping');\n\nflush_rewrite_rules(false);\n\ndefine('SIQO_PLAYGROUND_SEED', true);\n$args = ['seed'];\nrequire '/tmp/products.php';"
+    }
+  ]
+}
