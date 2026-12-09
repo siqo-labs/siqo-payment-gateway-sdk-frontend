@@ -25,9 +25,9 @@
 
       <h2 id="requirements">Before you start</h2>
       <ul>
-        <li>A free <a href="https://www.shopify.com/partners">Shopify Partner account</a> and a free <a href="https://shopify.dev/docs/apps/build/stores/development-stores">development store</a>.</li>
-        <li>Node.js 22.12 or later, Git, and the <a href="https://shopify.dev/docs/api/shopify-cli">Shopify CLI</a>. Install the CLI with <code>npm install -g @shopify/cli@latest</code>.</li>
-        <li>A <a href="https://web-sandbox.siqo-stg.space">SIQO Business staging account</a> with an API key, API secret, and webhook signing secret.</li>
+        <li>A free <a href="https://www.shopify.com/partners">Shopify Partner account</a>, a <a href="https://shopify.dev/docs/apps/build/stores/development-stores">development store</a>, and your app’s client ID.</li>
+        <li>Node.js 22.12 or later.</li>
+        <li>An API key, API secret, and webhook signing secret from <a href="https://web-sandbox.siqo-stg.space">SIQO Business sandbox</a>.</li>
       </ul>
 
       <h2 id="partners">Prepare in Shopify Partners</h2>
@@ -38,26 +38,20 @@
       </ol>
 
       <h2 id="get-app">Get the app</h2>
-      <p>Clone the <a href="https://github.com/siqo-labs/siqo-payment-gateway-sdk-frontend">SIQO frontend repository</a>, or download and extract its ZIP and open a terminal in the extracted directory.</p>
-      <pre tabindex="0"><code>git clone https://github.com/siqo-labs/siqo-payment-gateway-sdk-frontend.git
-cd siqo-payment-gateway-sdk-frontend</code></pre>
-      <p>From the repository directory, build the bundled SDK before installing the app dependencies.</p>
-      <pre tabindex="0"><code>cd shopify
-(cd sdk/typescript &amp;&amp; npm ci &amp;&amp; npm run build)
-npm install
-cp .env.example .env</code></pre>
-      <p>Set these values in <code>.env</code>. Use the command outputs for the two secrets. Remove the example <code>SHOPIFY_APP_URL</code> line so the app can use the CLI’s tunnel URL.</p>
-      <ul>
-        <li><code>ENCRYPTION_KEY</code> from <code>openssl rand -base64 32</code></li>
-        <li><code>RECONCILE_TOKEN</code> from <code>openssl rand -hex 16</code></li>
-        <li><code>DATABASE_URL=file:dev.sqlite</code></li>
-        <li><code>SIQO_SANDBOX_BASE_URL=https://paymentgateway.siqo-stg.space</code></li>
-      </ul>
+      <ol>
+        <li><a class="button" href="packages/siqo-shopify-app-0.1.0.zip" download>Download the Shopify app ZIP</a> and unzip it. <a href="packages/SHA256SUMS.txt">SHA-256 checksums</a></li>
+        <li>Open a terminal in the folder that contains the extracted app.
+          <pre tabindex="0"><code>cd siqo-shopify-app
+npm install</code></pre>
+        </li>
+      </ol>
 
       <h2 id="install">Run and install</h2>
       <ol>
-        <li>For a Partner account without payments access, temporarily move <code>extensions/siqo-offsite</code> outside the <code>shopify</code> directory in your local copy. This lets the CLI preview the app’s setup on its own. Restore the folder after stopping the preview.</li>
-        <li>Run <code>npm run dev -- --client-id &lt;your client ID&gt; --store &lt;your store&gt;.myshopify.com</code> to start <code>shopify app dev</code>. Open the login link it shows and sign in to your Partner account.</li>
+        <li>Use your app’s client ID and development store domain in this command.
+          <pre tabindex="0"><code>npm run demo -- --client-id &lt;ID&gt; --store &lt;store&gt;.myshopify.com</code></pre>
+        </li>
+        <li>Open the login link printed by Shopify CLI and sign in to your Partner account.</li>
         <li>Keep the CLI running. It opens a public HTTPS tunnel and prints a preview link. Open the link, or press <kbd>p</kbd> in the CLI, then install the app from Shopify Admin.</li>
       </ol>
 
@@ -73,7 +67,7 @@ cp .env.example .env</code></pre>
 
       <h2 id="troubleshoot">Troubleshoot</h2>
       <ul>
-        <li>If the CLI rejects the payments extension, confirm it is outside the project for the setup-only preview. Shopify requires approved Payments Partner access to preview that extension.</li>
+        <li>If App Dev GraphQL reports <code>INTERNAL_SERVER_ERROR</code> when loading the offsite payments extension, check whether your Partner account has payments access. <a href="https://community.shopify.dev/t/internal-server-error-when-run-shopify-app-dev/24864">Shopify CLI error report</a></li>
         <li>If the install link stops working, keep the CLI running and open the preview link for the current tunnel.</li>
         <li>If SIQO rejects the connection, check that the API key and API secret belong to staging and that <code>SIQO_SANDBOX_BASE_URL</code> still points to the staging API.</li>
       </ul>

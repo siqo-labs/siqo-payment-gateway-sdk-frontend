@@ -8,7 +8,7 @@
     "networking": true
   },
   "login": true,
-  "landingPage": "/wp-admin/plugin-install.php?tab=upload",
+  "landingPage": "/wp-admin/admin.php?page=wc-settings&tab=checkout&section=siqo_payment_gateway",
   "steps": [
     {
       "step": "installPlugin",
@@ -25,6 +25,16 @@
       "themeData": {
         "resource": "url",
         "url": "https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/packages/siqo-test-shop-0.2.0.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/packages/siqo-payment-gateway-for-woocommerce-0.1.0.zip"
       },
       "options": {
         "activate": true
@@ -68,7 +78,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php\nrequire '/wordpress/wp-load.php';\n\nWC_Install::create_pages();\ndelete_transient('_wc_activation_redirect');\n\n$zone = new WC_Shipping_Zone();\n$zone->set_zone_name('Malaysia');\n$zone->add_location('MY', 'country');\n$zone->save();\n$zone->add_shipping_method('free_shipping');\n\nflush_rewrite_rules(false);\n\ndefine('SIQO_PLAYGROUND_SEED', true);\n$args = ['seed'];\nrequire '/tmp/products.php';"
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\n\nWC_Install::create_pages();\ndelete_transient('_wc_activation_redirect');\nupdate_option('woocommerce_siqo_payment_gateway_settings', ['enabled' => 'yes'] + (array) get_option('woocommerce_siqo_payment_gateway_settings', []));\n\n$zone = new WC_Shipping_Zone();\n$zone->set_zone_name('Malaysia');\n$zone->add_location('MY', 'country');\n$zone->save();\n$zone->add_shipping_method('free_shipping');\n\nflush_rewrite_rules(false);\n\ndefine('SIQO_PLAYGROUND_SEED', true);\n$args = ['seed'];\nrequire '/tmp/products.php';"
     }
   ]
 }

@@ -21,7 +21,12 @@
   <main id="main" class="wrap guide">
     <article>
       <h1>Try SIQO on WordPress</h1>
-      <p class="lede">Install the SIQO plugin in WordPress Playground and pay a WooCommerce order against SIQO staging.</p>
+      <p class="lede">Open a WooCommerce shop in WordPress Playground and pay an order against SIQO staging.</p>
+      <p>
+        <a class="button" href="https://playground.wordpress.net/?blueprint-url=https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/playground/blueprint.json&amp;storage=temp" target="_blank" rel="noopener">Try it now (one click)</a>
+        <a class="button" href="https://playground.wordpress.net/?blueprint-url=https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/playground/merchant.json&amp;storage=temp" target="_blank" rel="noopener">Install it like a merchant</a>
+      </p>
+      <p>Both options load WordPress, WooCommerce, the SIQO Test Shop theme, and sample products in your browser. The site disappears when you close the Playground tab.</p>
 
       <h2 id="requirements">Before you start</h2>
       <ul>
@@ -29,32 +34,25 @@
         <li>A desktop browser.</li>
       </ul>
 
-      <h2 id="download">Download</h2>
+      <h2 id="test">Connect and pay a test order</h2>
+      <p><strong>Try it now (one click)</strong> installs and enables the plugin and opens its settings.</p>
+      <ol>
+        <li>Paste the staging API key, API secret, and webhook signing secret into the sandbox fields, then click <strong>Save changes</strong>.</li>
+        <li>Look for <strong>Connected to SIQO paymentgateway.siqo-stg.space</strong>.</li>
+        <li>Open the shop, add a product, and proceed to checkout. Use a Malaysian shipping address for free shipping. Select <strong>SIQO</strong> and a network, then place the order.</li>
+        <li>Pay on the SIQO staging page.</li>
+        <li>When you return to <strong>Order received</strong>, use Playground’s <strong>Refresh page</strong> button to check the payment again until the order shows <strong>Processing</strong> in <strong>WooCommerce → Orders</strong>.</li>
+      </ol>
+      <p>On a real store, copy the webhook URL into SIQO Business. Skip this in the browser demo, because the order page checks SIQO directly.</p>
+
+      <h2 id="install">Install it like a merchant</h2>
+      <p>Open <strong>Install it like a merchant</strong> above to start at the WordPress plugin upload screen.</p>
       <p><a class="button" href="packages/siqo-payment-gateway-for-woocommerce-0.1.0.zip" download>Download the WooCommerce plugin ZIP</a></p>
       <p>Version 0.1.0 · <a href="packages/SHA256SUMS.txt">SHA-256 checksums</a></p>
-
-      <h2 id="launch">Launch WordPress</h2>
-      <p><a class="button" href="https://playground.wordpress.net/?blueprint-url=https://siqo-labs.github.io/siqo-payment-gateway-sdk-frontend/playground/blueprint.json&amp;storage=temp" target="_blank" rel="noopener">Launch WordPress Playground</a></p>
-      <p>WordPress, WooCommerce, the SIQO Test Shop theme, and sample products load in your browser. Nothing is installed on your computer, and the temporary site disappears when you close the Playground tab.</p>
-
-      <h2 id="install">Install the plugin</h2>
       <ol>
         <li>On the plugin installation page, open <strong>Upload Plugin</strong> if the upload form is closed, then choose the downloaded ZIP.</li>
         <li>Click <strong>Install Now</strong>, then <strong>Activate Plugin</strong>.</li>
-      </ol>
-
-      <h2 id="connect">Connect to SIQO staging</h2>
-      <ol>
-        <li>Go to <strong>WooCommerce → Settings → Payments → SIQO Payment Gateway</strong>. Enable the gateway and enter the staging API key, API secret, and webhook signing secret.</li>
-        <li>Copy the webhook URL shown on the settings page into <a href="https://web-sandbox.siqo-stg.space">SIQO Business</a>. Playground cannot receive webhooks. The plugin checks SIQO every five minutes when scheduled actions run, so keep the Playground tab open.</li>
-        <li>Save. The plugin labels staging as sandbox. The Playground configuration displays <strong>Connected to SIQO paymentgateway.siqo-stg.space</strong>. The default sandbox API displays <strong>Connected to SIQO sandbox</strong>.</li>
-      </ol>
-
-      <h2 id="test">Pay a test order</h2>
-      <ol>
-        <li>Open the shop, add a product, and proceed to checkout. Use a Malaysian shipping address to get the free shipping rate.</li>
-        <li>Select <strong>SIQO</strong> and a network. Place the order, complete payment on the SIQO staging page, and return to the store.</li>
-        <li>Open <strong>WooCommerce → Orders</strong>. After SIQO confirms payment, the order should show <strong>Processing</strong>.</li>
+        <li>Go to <strong>WooCommerce → Settings → Payments → SIQO Payment Gateway</strong> and enable the gateway. Then <a href="#test">connect to SIQO and pay a test order</a>.</li>
       </ol>
 
       <h2 id="leave">Leave without paying</h2>
@@ -64,18 +62,15 @@
       <ul>
         <li>If the connection fails, recheck the API key and secret and confirm they belong to staging.</li>
         <li>If SIQO is missing at checkout, check that the gateway is enabled and connected and that the store currency is MYR.</li>
-        <li>If a paid order stays pending, keep the tab open for a few minutes and reload Orders with Playground’s <strong>Refresh page</strong> button. If the check is still queued, go to <strong>WooCommerce → Status → Scheduled Actions</strong>, find the pending <code>siqo_payment_gateway_reconcile</code> action, and click <strong>Run</strong> before opening Orders again.</li>
+        <li>If a paid order stays pending, refresh <strong>Order received</strong> in Playground so the plugin checks SIQO directly.</li>
       </ul>
     </article>
     <aside aria-label="On this page">
       <strong>On this page</strong>
       <ul>
         <li><a href="#requirements">Before you start</a></li>
-        <li><a href="#download">Download</a></li>
-        <li><a href="#launch">Launch WordPress</a></li>
-        <li><a href="#install">Install the plugin</a></li>
-        <li><a href="#connect">Connect to SIQO staging</a></li>
-        <li><a href="#test">Pay a test order</a></li>
+        <li><a href="#test">Connect and pay a test order</a></li>
+        <li><a href="#install">Install it like a merchant</a></li>
         <li><a href="#leave">Leave without paying</a></li>
         <li><a href="#troubleshoot">Troubleshoot</a></li>
       </ul>
