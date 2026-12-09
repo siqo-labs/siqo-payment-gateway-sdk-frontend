@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install SIQO for WooCommerce | SIQO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><strong>SIQO</strong> Integrations</a>
+      <nav aria-label="Integration guides">
+        <a href="woocommerce.html" aria-current="page">WooCommerce</a>
+        <a href="shopify.html">Shopify</a>
+        <a href="sdk.html">Developer SDKs</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide">
+    <article>
+      <h1>Install SIQO for WooCommerce</h1>
+      <p class="lede">Add SIQO to your WordPress store and send customers to SIQO to complete their payments.</p>
+
+      <h2 id="requirements">Before you start</h2>
+      <ul>
+        <li>A WordPress administrator account, WordPress 6.5 or later, WooCommerce 8.6 or later, and PHP 7.4 or later.</li>
+        <li>A <a href="https://web-sandbox.siqo-stg.space">SIQO Business sandbox account</a>, its API key and secret, and an HTTPS webhook URL that SIQO can reach. For a local store, use an HTTPS tunnel or a staging site for the webhook test.</li>
+        <li>A supported store currency and a test product. If the product ships, configure a rate for your test address.</li>
+      </ul>
+
+      <h2 id="install">Install the plugin</h2>
+      <p><a class="button" href="packages/siqo-payment-gateway-for-woocommerce-0.1.0.zip" download>Download the WooCommerce ZIP</a></p>
+      <p>Version 0.1.0 · <a href="packages/SHA256SUMS.txt">SHA-256 checksums</a></p>
+      <ol>
+        <li>In WordPress, go to <strong>Plugins → Add New → Upload Plugin</strong>.</li>
+        <li>Choose the ZIP, click <strong>Install Now</strong>, then click <strong>Activate Plugin</strong>.</li>
+        <li>Go to <strong>WooCommerce → Settings → Payments → SIQO Payment Gateway</strong>. Enable it and select <strong>Sandbox</strong>.</li>
+        <li>Enter the sandbox API key and secret. Copy the webhook URL from the gateway settings into SIQO Business, then paste the webhook signing secret into WooCommerce.</li>
+        <li>Save. Look for <strong>Connected to SIQO sandbox</strong>.</li>
+      </ol>
+
+      <h2 id="test">Verify a test order</h2>
+      <p>Use a staging copy of your WooCommerce store with SIQO set to <strong>Sandbox</strong>.</p>
+      <ol>
+        <li>Add a product to the cart and proceed to checkout. Select SIQO and a cryptocurrency network.</li>
+        <li>Place the order and complete the payment on the SIQO sandbox page.</li>
+        <li>Open <strong>WooCommerce → Orders</strong>. After SIQO confirms the payment, check for a paid order in <strong>Processing</strong> or <strong>Completed</strong>, depending on the product, and a SIQO payment reference in the order notes.</li>
+        <li>Start a second order and leave the payment page before paying. Verify that the second order stays unpaid.</li>
+      </ol>
+
+      <h2 id="troubleshoot">Troubleshoot</h2>
+      <ul>
+        <li>If SIQO is missing at checkout, verify that the gateway is enabled, its sandbox connection works, the store currency is supported, and at least one cryptocurrency network is available.</li>
+        <li>If a payment succeeds but the order stays unpaid, check webhook delivery in SIQO Business, the URL and signing secret, and the WooCommerce order notes.</li>
+      </ul>
+      <p><a href="https://wordpress.org/documentation/article/manage-plugins/#upload-via-wordpress-admin">WordPress ZIP installation instructions</a></p>
+    </article>
+    <aside aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#requirements">Before you start</a></li>
+        <li><a href="#install">Install the plugin</a></li>
+        <li><a href="#test">Verify a test order</a></li>
+        <li><a href="#troubleshoot">Troubleshoot</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="footer"><div class="wrap">SIQO Payment Gateway</div></footer>
+</body>
+</html>

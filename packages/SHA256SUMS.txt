@@ -1,0 +1,3 @@
+e00bb88f36d8e17a0a0a3d5a357f24df17ee18992d73479d0f210310c5eff4e8  siqo-payment-gateway-for-woocommerce-0.1.0.zip
+21e8cfd2ef186e140f3932fd4bfbc926da4add2e669e6eb6aaae9974f9697952  siqo-payment-gateway-php-0.1.0.zip
+dcfb4aee04147df639dcbdf8b26d86fcad4349ed06df7efccb05c1428af6ff26  siqo-labs-siqo-payment-gateway-0.1.0.tgz

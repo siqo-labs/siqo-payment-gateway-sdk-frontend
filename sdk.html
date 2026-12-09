@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrate the SIQO SDK | SIQO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><strong>SIQO</strong> Integrations</a>
+      <nav aria-label="Integration guides">
+        <a href="woocommerce.html">WooCommerce</a>
+        <a href="shopify.html">Shopify</a>
+        <a href="sdk.html" aria-current="page">Developer SDKs</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide">
+    <article>
+      <h1>Integrate the SIQO SDK</h1>
+      <p class="lede">Create a payment from your backend, redirect the buyer, and confirm the order after SIQO reports payment.</p>
+
+      <h2 id="requirements">Before you start</h2>
+      <p>Get an API key and secret from <a href="https://web-sandbox.siqo-stg.space">SIQO Business sandbox</a>. Set <code>SIQO_API_KEY</code> and <code>SIQO_API_SECRET</code> in your backend environment. Set <code>SIQO_ORDER_ID</code> to a unique reference for your test order. Reuse that reference if you retry the same checkout attempt.</p>
+      <p>These examples use 100 MYR and USDT on Tron. Use a currency and cryptocurrency network enabled for your sandbox account.</p>
+
+      <h2 id="node">Node.js</h2>
+      <p>Requires Node.js 18 or later. Save the tarball in your backend project and install it with npm.</p>
+      <p><a class="button" href="packages/siqo-labs-siqo-payment-gateway-0.1.0.tgz" download>Download the Node.js SDK</a></p>
+      <pre tabindex="0"><code>npm install ./siqo-labs-siqo-payment-gateway-0.1.0.tgz</code></pre>
+      <p>Save this as <code>create-payment.mjs</code> and run <code>node create-payment.mjs</code>.</p>
+      <pre tabindex="0"><code id="node-example">import { SiqoClient } from "@siqo-labs/siqo-payment-gateway";
+
+const { SIQO_API_KEY, SIQO_API_SECRET, SIQO_ORDER_ID } = process.env;
+if (!SIQO_API_KEY || !SIQO_API_SECRET || !SIQO_ORDER_ID) {
+  throw new Error("Set SIQO_API_KEY, SIQO_API_SECRET, and SIQO_ORDER_ID.");
+}
+
+const siqo = new SiqoClient({
+  apiKey: SIQO_API_KEY,
+  apiSecret: SIQO_API_SECRET,
+  environment: "sandbox",
+});
+
+const payment = await siqo.payments.create({
+  fiatAmount: 100,
+  fiatCurrency: "MYR",
+  network: "TRX",
+  symbol: "USDT",
+  externalOrderId: SIQO_ORDER_ID,
+}, `${SIQO_ORDER_ID}-create`);
+
+console.log(payment.paymentPageUrl);</code></pre>
+
+      <h2 id="php">PHP</h2>
+      <p>Requires PHP 7.4 or later, Composer, and the cURL and JSON extensions. Download the ZIP and extract it into <code>packages/siqo-payment-gateway-php</code> in your backend project.</p>
+      <p><a class="button" href="packages/siqo-payment-gateway-php-0.1.0.zip" download>Download the PHP SDK</a></p>
+      <p>Use the following for a fresh project, or merge the repository and requirement into your existing <code>composer.json</code>. Run <code>composer install</code> for a fresh project, or <code>composer update siqo-labs/siqo-payment-gateway-php</code> after adding it to an existing project.</p>
+      <pre tabindex="0"><code id="composer-example">{
+  "repositories": [
+    {
+      "type": "path",
+      "url": "./packages/siqo-payment-gateway-php",
+      "options": {
+        "symlink": false,
+        "versions": {"siqo-labs/siqo-payment-gateway-php": "0.1.0"}
+      }
+    }
+  ],
+  "require": {"siqo-labs/siqo-payment-gateway-php": "0.1.0"}
+}</code></pre>
+      <p>Save this as <code>create-payment.php</code> and run <code>php create-payment.php</code>.</p>
+      <pre tabindex="0"><code id="php-example">&lt;?php
+
+use Siqo\PaymentGateway\SiqoClient;
+
+require __DIR__ . '/vendor/autoload.php';
+
+$apiKey = getenv('SIQO_API_KEY');
+$apiSecret = getenv('SIQO_API_SECRET');
+$orderId = getenv('SIQO_ORDER_ID');
+if (!$apiKey || !$apiSecret || !$orderId) {
+    throw new RuntimeException('Set SIQO_API_KEY, SIQO_API_SECRET, and SIQO_ORDER_ID.');
+}
+
+$siqo = new SiqoClient([
+    'apiKey' =&gt; $apiKey,
+    'apiSecret' =&gt; $apiSecret,
+    'environment' =&gt; 'sandbox',
+]);
+
+$payment = $siqo-&gt;payments-&gt;create([
+    'fiatAmount' =&gt; 100,
+    'fiatCurrency' =&gt; 'MYR',
+    'network' =&gt; 'TRX',
+    'symbol' =&gt; 'USDT',
+    'externalOrderId' =&gt; $orderId,
+], $orderId . '-create');
+
+echo $payment['paymentPageUrl'], PHP_EOL;</code></pre>
+      <p><a href="packages/SHA256SUMS.txt">SHA-256 checksums for both SDKs</a></p>
+
+      <h2 id="webhooks">Confirm the payment</h2>
+      <ol>
+        <li>Save the SIQO payment ID against your order and redirect the buyer to <code>paymentPageUrl</code>. Set <code>successRedirectUrl</code> and <code>failureRedirectUrl</code> when creating a payment if you want SIQO to send the buyer back to your site.</li>
+        <li>Register a reachable HTTPS webhook URL in SIQO Business. Store the webhook signing secret on your backend.</li>
+        <li>Verify the raw request body and headers with <code>Webhook.constructEvent</code> in Node.js or <code>Webhook::constructEvent</code> in PHP. Reject invalid signatures and handle duplicate <code>eventId</code> values once.</li>
+        <li>Retrieve the payment using the event’s payment ID. Confirm the payment and order references, requested fiat amount, currency, and status before updating the order. For your first test, mark the order paid when the verified payment status is <strong>Completed</strong>.</li>
+      </ol>
+      <p>Expect the hosted checkout URL from the example, followed by a verified payment and one paid order after completing the sandbox flow. Your return page can show the order status from your backend.</p>
+
+      <h2 id="troubleshoot">Troubleshoot</h2>
+      <ul>
+        <li>If SIQO rejects authentication, check that both keys are from the sandbox account.</li>
+        <li>If payment creation fails for an asset or currency, check the assets and currencies available to that account.</li>
+        <li>If webhook verification fails, check the signing secret and make sure the handler uses the original body bytes before JSON parsing.</li>
+      </ul>
+      <p><a href="https://docs.siqo.com/payments/">SIQO Payments API reference</a></p>
+    </article>
+    <aside aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#requirements">Before you start</a></li>
+        <li><a href="#node">Node.js</a></li>
+        <li><a href="#php">PHP</a></li>
+        <li><a href="#webhooks">Confirm the payment</a></li>
+        <li><a href="#troubleshoot">Troubleshoot</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="footer"><div class="wrap">SIQO Payment Gateway</div></footer>
+</body>
+</html>

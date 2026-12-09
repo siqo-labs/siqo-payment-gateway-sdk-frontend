@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect SIQO to Shopify | SIQO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><strong>SIQO</strong> Integrations</a>
+      <nav aria-label="Integration guides">
+        <a href="woocommerce.html">WooCommerce</a>
+        <a href="shopify.html" aria-current="page">Shopify</a>
+        <a href="sdk.html">Developer SDKs</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide">
+    <article>
+      <h1>Connect SIQO to Shopify</h1>
+      <p class="lede">Let customers select SIQO in Shopify checkout and complete payment on SIQO’s hosted page.</p>
+      <div class="notice"><p><strong>Merchant installation pending.</strong> A direct install link becomes available after Shopify approves and releases the payments app for merchant distribution.</p></div>
+
+      <h2 id="requirements">Before you start</h2>
+      <ul>
+        <li>Access to manage payments on the Shopify store and an authorized SIQO install link.</li>
+        <li>A <a href="https://web-sandbox.siqo-stg.space">SIQO Business sandbox account</a> with an API key, API secret, and access to its webhook settings.</li>
+        <li>For a development test, a Shopify dev store with the SIQO offsite payments extension available through an approved Payments Partner.</li>
+      </ul>
+
+      <h2 id="install">Install and activate</h2>
+      <ol>
+        <li>Open the install link from SIQO. In Shopify, review and authorize the app.</li>
+        <li>On the SIQO setup page, enter the SIQO Business account name and the sandbox API credentials.</li>
+        <li>Copy the sandbox webhook URL shown by the app into SIQO Business. Paste the webhook signing secret into the app, then save. Confirm the sandbox connection succeeds.</li>
+        <li>Click <strong>Return to Shopify</strong>. Under <strong>Settings → Payments</strong>, enable test mode for SIQO and activate it.</li>
+      </ol>
+
+      <h2 id="test">Verify a test order</h2>
+      <ol>
+        <li>Use your Shopify storefront to add a product and start checkout.</li>
+        <li>Select SIQO in the payment section of Shopify checkout. Choose a cryptocurrency and network, then complete the payment on SIQO’s sandbox page.</li>
+        <li>Return to Shopify and verify that the order shows <strong>Paid</strong> in Shopify Admin after SIQO confirms the payment.</li>
+        <li>Start another checkout, cancel from the SIQO flow, and check that Shopify shows no successful payment for that attempt.</li>
+      </ol>
+
+      <h2 id="troubleshoot">Troubleshoot</h2>
+      <ul>
+        <li>If SIQO is missing from the payment settings, confirm the extension is available for the store and app setup completed successfully.</li>
+        <li>If checkout redirects successfully but the order remains unpaid, check that the sandbox webhook reached the app and that the app confirmed the payment session with Shopify.</li>
+      </ul>
+      <p><a href="https://shopify.dev/docs/apps/build/payments/onboard-a-merchant-payments-extension">Shopify payments app onboarding</a></p>
+    </article>
+    <aside aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#requirements">Before you start</a></li>
+        <li><a href="#install">Install and activate</a></li>
+        <li><a href="#test">Verify a test order</a></li>
+        <li><a href="#troubleshoot">Troubleshoot</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="footer"><div class="wrap">SIQO Payment Gateway</div></footer>
+</body>
+</html>
