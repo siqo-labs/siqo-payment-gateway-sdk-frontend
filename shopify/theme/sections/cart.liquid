@@ -1,0 +1,48 @@
+{% capture shop_url %}{% render 'shop-url' %}{% endcapture %}
+<div class="container page">
+  <h1>{{ 'general.cart' | t }}</h1>
+  {% if cart.item_count == 0 %}
+    <div class="panel empty-cart">
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="button button-primary" href="{{ shop_url }}">{{ 'cart.continue' | t }}</a>
+    </div>
+  {% else %}
+    <form class="purchase-layout" action="{{ routes.cart_url }}" method="post">
+      <div class="panel">
+        <ul class="cart-items" role="list">
+          {% for item in cart.items %}
+            <li class="cart-item">
+              <div class="cart-image">
+                {% if item.image %}{{ item.image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy' }}{% endif %}
+              </div>
+              <div>
+                <a class="item-title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {% unless item.product.has_only_default_variant %}<p>{{ item.variant.title | escape }}</p>{% endunless %}
+                <p class="price">{{ item.final_line_price | money_with_currency }}</p>
+                <a class="remove-link" href="{{ item.url_to_remove }}" aria-label="{{ 'cart.remove_item' | t: product: item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
+              </div>
+              <div class="cart-quantity">
+                <label for="CartQuantity-{{ forloop.index }}">{{ 'product.quantity' | t }}<span class="visually-hidden">: {{ item.product.title | escape }}</span></label>
+                <input type="number" id="CartQuantity-{{ forloop.index }}" name="updates[]" min="0" value="{{ item.quantity }}" required>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        <button class="button button-secondary" type="submit" name="update">{{ 'cart.update' | t }}</button>
+      </div>
+      <aside class="panel cart-summary" aria-labelledby="SummaryHeading">
+        <h2 id="SummaryHeading">{{ 'cart.summary' | t }}</h2>
+        {% for discount in cart.cart_level_discount_applications %}
+          <p class="summary-line"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money_with_currency }}</span></p>
+        {% endfor %}
+        <p class="summary-line"><span>{{ 'cart.subtotal' | t }}</span><strong class="price">{{ cart.total_price | money_with_currency }}</strong></p>
+        <p class="muted">{{ 'cart.checkout_totals' | t }}</p>
+        <button class="button button-primary" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        <a class="back-link" href="{{ shop_url }}">{{ 'cart.continue' | t }}</a>
+      </aside>
+    </form>
+  {% endif %}
+</div>
+{% schema %}
+{"name":"Shopping cart","settings":[]}
+{% endschema %}

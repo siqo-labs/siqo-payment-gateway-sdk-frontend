@@ -1,0 +1,25 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "SIQO Test Shop",
+    "theme_version": "1.1.0",
+    "theme_author": "SIQO",
+    "theme_documentation_url": "https://docs.siqo.com",
+    "theme_support_url": "https://docs.siqo.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "select",
+        "id": "color_scheme",
+        "label": "Color scheme",
+        "default": "dark",
+        "options": [
+          { "value": "dark", "label": "SIQO Dark Red" },
+          { "value": "light", "label": "SIQO Light" }
+        ]
+      }
+    ]
+  }
+]

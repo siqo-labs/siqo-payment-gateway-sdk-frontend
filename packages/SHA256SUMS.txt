@@ -1,5 +1,4 @@
 dcfb4aee04147df639dcbdf8b26d86fcad4349ed06df7efccb05c1428af6ff26  siqo-labs-siqo-payment-gateway-0.1.0.tgz
 87906fe9761d825c02730dcd24f16555e47ccee599b7234052977bf79cd2f91b  siqo-payment-gateway-for-woocommerce-0.1.0.zip
 21e8cfd2ef186e140f3932fd4bfbc926da4add2e669e6eb6aaae9974f9697952  siqo-payment-gateway-php-0.1.0.zip
-b4b5ac4e62d73b7f553d60397307c0606b5df6e1ee5f8d858176af0c1c2ce10f  siqo-shopify-app-0.1.0.zip
 b1a46a0a7cd6b04f0f6951201c1bd5d7f40d9535556abdf4b5b6d6dd58218f32  siqo-test-shop-0.2.0.zip

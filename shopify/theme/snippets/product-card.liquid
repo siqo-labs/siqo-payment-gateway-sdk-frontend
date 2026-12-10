@@ -1,0 +1,19 @@
+<a class="product-card" href="{{ product.url }}">
+  <div class="card-image">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 720 | image_tag: widths: '320, 480, 720', sizes: '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw', alt: '', loading: 'lazy' }}
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <p class="card-title">{{ product.title | escape }}</p>
+    <p class="price">
+      {% if product.price_varies %}
+        {% assign price = product.price_min | money_with_currency %}
+        {{ 'catalog.from_price' | t: price: price }}
+      {% else %}
+        {{ product.price | money_with_currency }}
+      {% endif %}
+    </p>
+    {% unless product.available %}<p>{{ 'product.sold_out' | t }}</p>{% endunless %}
+  </div>
+</a>

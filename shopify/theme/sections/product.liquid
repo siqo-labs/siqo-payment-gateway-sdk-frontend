@@ -1,0 +1,51 @@
+{% capture shop_url %}{% render 'shop-url' %}{% endcapture %}
+{% assign current_variant = product.selected_or_first_available_variant | default: product.variants.first %}
+{% assign featured_image = current_variant.featured_image | default: product.featured_image %}
+<div class="container page">
+  <a class="back-link" href="{{ shop_url }}">{{ 'product.back' | t }}</a>
+  <div class="purchase-layout">
+    <div class="product-gallery">
+      {% if featured_image %}
+        {{ featured_image | image_url: width: 1000 | image_tag: widths: '480, 720, 1000', sizes: '(min-width: 52rem) 55vw, 100vw' }}
+      {% endif %}
+      {% if product.images.size > 1 %}
+        <div class="gallery-detail">
+          {% for image in product.images %}
+            {% unless image.id == featured_image.id %}
+              {{ image | image_url: width: 480 | image_tag: widths: '240, 480', sizes: '(min-width: 52rem) 25vw, 50vw', loading: 'lazy' }}
+            {% endunless %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="panel purchase-panel">
+      <h1>{{ product.title | escape }}</h1>
+      <p class="purchase-price price">{{ current_variant.price | money_with_currency }}</p>
+      <div class="prose">{{ product.description }}</div>
+      {% unless product.has_only_default_variant %}
+        <details class="variant-picker">
+          <summary>{{ 'product.option' | t }}: {{ current_variant.title | escape }}</summary>
+          <ul role="list">
+            {% for variant in product.variants %}
+              <li><a href="{{ variant.url }}"{% if variant.id == current_variant.id %} aria-current="true"{% endif %}>{{ variant.title | escape }} · {{ variant.price | money_with_currency }}{% unless variant.available %} · {{ 'product.sold_out' | t }}{% endunless %}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endunless %}
+      {% form 'product', product, return_to: routes.cart_url, class: 'product-form' %}
+        {{ form.errors | default_errors }}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {% if current_variant.available %}
+          <label for="ProductQuantity">{{ 'product.quantity' | t }}</label>
+          <input id="ProductQuantity" type="number" name="quantity" min="1" value="1" required>
+          <button class="button button-primary" type="submit">{{ 'product.add' | t }}</button>
+        {% else %}
+          <p>{{ 'product.sold_out' | t }}</p>
+        {% endif %}
+      {% endform %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"Product details","settings":[]}
+{% endschema %}

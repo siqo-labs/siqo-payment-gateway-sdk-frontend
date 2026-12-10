@@ -2,14 +2,12 @@
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "$0")/.." && pwd)"
-app_dir="$HOME/siqo-shopify-app"
+app_dir="$repo_dir/shopify"
 client_id="${SIQO_SHOPIFY_CLIENT_ID:-b933be626a5556fa35e9626172cedb49}"
 store="${SIQO_SHOPIFY_STORE:-siqo-test-shop.myshopify.com}"
 
 setup() {
-  local zip
-  zip="$(ls "$repo_dir"/packages/siqo-shopify-app-*.zip | sort -V | tail -n 1)"
-  unzip -qo "$zip" -d "$HOME"
+  (cd "$app_dir/sdk/typescript" && npm ci && npm run build)
   (cd "$app_dir" && npm ci)
 }
 

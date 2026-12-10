@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/build
+**/.react-router
+**/.shopify
+**/.env
+**/*.sqlite*
+.git
+theme
+fixtures

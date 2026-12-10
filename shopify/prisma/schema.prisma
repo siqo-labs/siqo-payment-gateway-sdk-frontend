@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  shop                  String   @id
+  accountName           String   @default("")
+  sandboxCredentials    String?
+  productionCredentials String?
+  allowedAssets         String   @default("[\"USDT\"]")
+  webhookToken          String   @unique
+  ready                 Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model PaymentSession {
+  id              String    @id
+  token           String    @unique
+  gid             String
+  shop            String
+  amount          String
+  currency        String
+  buyerLocale     String    @default("en")
+  test            Boolean
+  cancelUrl       String
+  attempt         Int       @default(0)
+  asset           String?
+  siqoPaymentId   String?
+  paymentPageUrl  String?
+  state           String    @default("open")
+  redirectUrl     String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([shop])
+  @@index([siqoPaymentId])
+  @@index([state, createdAt])
+}
+
+model RefundSession {
+  id        String   @id
+  gid       String
+  shop      String
+  paymentId String
+  amount    String
+  currency  String
+  state     String   @default("open")
+  createdAt DateTime @default(now())
+
+  @@index([state])
+}
+
+model WebhookEvent {
+  id        String   @id
+  createdAt DateTime @default(now())
+}

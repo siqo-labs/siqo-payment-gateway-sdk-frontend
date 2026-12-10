@@ -1,0 +1,45 @@
+{
+  "general": {
+    "skip": "跳到主要内容",
+    "shop_name": "测试商店",
+    "navigation": "主导航",
+    "shop": "商店",
+    "cart": "购物车",
+    "language": "语言",
+    "powered_by": "技术支持",
+    "test_environment": "用于支付测试的沙盒商店。",
+    "not_found": "找不到页面"
+  },
+  "home": {
+    "heading": "日常探索，",
+    "heading_accent": "轻装上阵。",
+    "description": "选购实用好物，在沙盒中体验 SIQO 加密货币结账。",
+    "browse": "选购商品",
+    "view_cart": "查看购物车",
+    "featured": "精选商品"
+  },
+  "catalog": {
+    "heading": "商品目录",
+    "empty": "暂无可购买的商品。",
+    "pages": "商品目录分页",
+    "from_price": "{{ price }} 起"
+  },
+  "product": {
+    "back": "返回商店",
+    "option": "规格",
+    "quantity": "数量",
+    "add": "加入购物车",
+    "sold_out": "已售罄"
+  },
+  "cart": {
+    "empty": "你的购物车是空的。",
+    "continue": "继续购物",
+    "remove": "移除",
+    "remove_item": "移除{{ product }}",
+    "update": "更新购物车",
+    "summary": "订单摘要",
+    "subtotal": "小计",
+    "checkout_totals": "运费和任何额外税费将在结账时计算。",
+    "checkout": "前往结账"
+  }
+}

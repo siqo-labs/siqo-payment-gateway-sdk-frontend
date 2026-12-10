@@ -1,0 +1,22 @@
+{% capture shop_url %}{% render 'shop-url' %}{% endcapture %}
+<header class="shop-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ routes.root_url }}"><img src="{{ 'siqo-logo.svg' | asset_url }}" alt="SIQO" width="112" height="29"> {{ 'general.shop_name' | t }}</a>
+    <nav class="main-nav" aria-label="{{ 'general.navigation' | t }}">
+      <a href="{{ shop_url }}"{% if request.page_type == 'collection' %} aria-current="page"{% endif %}>{{ 'general.shop' | t }}</a>
+      <a href="{{ routes.cart_url }}"{% if request.page_type == 'cart' %} aria-current="page"{% endif %}>{{ 'general.cart' | t }} <span class="cart-count">{{ cart.item_count }}</span></a>
+    </nav>
+    {% if localization.available_languages.size > 1 %}
+      {% form 'localization', class: 'locale-switcher' %}
+        <div class="locale-options" role="group" aria-label="{{ 'general.language' | t }}">
+          {% for language in localization.available_languages %}
+            <button type="submit" name="language_code" value="{{ language.iso_code | escape }}" lang="{{ language.iso_code | escape }}"{% if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %}>{{ language.endonym_name | escape }}</button>
+          {% endfor %}
+        </div>
+      {% endform %}
+    {% endif %}
+  </div>
+</header>
+{% schema %}
+{"name":"Store header","settings":[]}
+{% endschema %}

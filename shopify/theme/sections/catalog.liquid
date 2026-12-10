@@ -1,0 +1,23 @@
+<div class="container page">
+  <h1>{% if collection.handle == 'all' %}{{ 'catalog.heading' | t }}{% else %}{{ collection.title | escape }}{% endif %}</h1>
+  {% if collection.description != blank %}
+    <div class="prose">{{ collection.description }}</div>
+  {% endif %}
+  {% paginate collection.products by 24 %}
+    {% if collection.products.size > 0 %}
+      <ul class="product-grid" role="list">
+        {% for product in collection.products %}
+          <li>{% render 'product-card', product: product %}</li>
+        {% endfor %}
+      </ul>
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" aria-label="{{ 'catalog.pages' | t }}">{{ paginate | default_pagination }}</nav>
+      {% endif %}
+    {% else %}
+      <p class="panel">{{ 'catalog.empty' | t }}</p>
+    {% endif %}
+  {% endpaginate %}
+</div>
+{% schema %}
+{"name":"Product catalog","settings":[]}
+{% endschema %}

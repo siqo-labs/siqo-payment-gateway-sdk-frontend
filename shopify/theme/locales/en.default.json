@@ -1,0 +1,45 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "shop_name": "Test Shop",
+    "navigation": "Main navigation",
+    "shop": "Shop",
+    "cart": "Cart",
+    "language": "Language",
+    "powered_by": "Powered by",
+    "test_environment": "Sandbox storefront for payment testing.",
+    "not_found": "Page not found"
+  },
+  "home": {
+    "heading": "Gear for",
+    "heading_accent": "everyday quests.",
+    "description": "Shop practical essentials and try SIQO crypto checkout in the sandbox.",
+    "browse": "Shop products",
+    "view_cart": "View cart",
+    "featured": "Featured products"
+  },
+  "catalog": {
+    "heading": "Products",
+    "empty": "No products are available yet.",
+    "pages": "Catalog pages",
+    "from_price": "From {{ price }}"
+  },
+  "product": {
+    "back": "Back to shop",
+    "option": "Option",
+    "quantity": "Quantity",
+    "add": "Add to cart",
+    "sold_out": "Sold out"
+  },
+  "cart": {
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "remove": "Remove",
+    "remove_item": "Remove {{ product }}",
+    "update": "Update cart",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "checkout_totals": "Shipping and any additional taxes are calculated at checkout.",
+    "checkout": "Proceed to checkout"
+  }
+}
