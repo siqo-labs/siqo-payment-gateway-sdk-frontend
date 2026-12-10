@@ -21,66 +21,77 @@
   <main id="main" class="wrap guide">
     <article>
       <h1>Try SIQO on Shopify</h1>
-      <p class="lede">Run the SIQO app on your computer, install it on a Shopify development store, and verify its connection to SIQO staging.</p>
+      <p class="lede">Start the SIQO app in GitHub Codespaces or on your Mac, then use it in the SIQO demo store, Siqo Test Shop.</p>
+      <div class="notice"><p>SIQO can’t appear in Shopify checkout until Shopify approves SIQO as a Payments Partner. This guide tests the app and its SIQO staging connection.</p></div>
 
-      <h2 id="requirements">Before you start</h2>
+      <h2 id="before">Before you start</h2>
       <ul>
-        <li>A free <a href="https://www.shopify.com/partners">Shopify Partner account</a>, a <a href="https://shopify.dev/docs/apps/build/stores/development-stores">development store</a>, and your app’s client ID.</li>
-        <li>Node.js 22.12 or later.</li>
-        <li>An API key, API secret, and webhook signing secret from <a href="https://web-sandbox.siqo-stg.space">SIQO Business sandbox</a>.</li>
+        <li>Ask the SIQO team to add your Shopify account to the SIQO Shopify organization. This gives you the demo store and the app.</li>
+        <li>Turn on two-step authentication for your Shopify account, and sign in with it rather than with Google.</li>
+        <li>Get a sandbox API key, API secret, and webhook signing secret from <a href="https://web-sandbox.siqo-stg.space">SIQO Business sandbox</a>.</li>
       </ul>
+      <p>Only one person can run the app at a time. Starting it again moves the demo store to the newest copy.</p>
 
-      <h2 id="partners">Prepare in Shopify Partners</h2>
-      <p>Create these two items in your <a href="https://partners.shopify.com">Partner dashboard</a> first. The CLI needs both to run without questions.</p>
-      <ol>
-        <li><strong>Development store.</strong> Go to <strong>Stores → Add store → Development store</strong>. Note its domain, for example <code>siqo-test.myshopify.com</code>.</li>
-        <li><strong>App client ID.</strong> Go to <strong>Apps → Create app → Create app manually</strong>, name it <strong>SIQO Payment Gateway</strong>, and copy the <strong>Client ID</strong>. You need only the ID, not the secret.</li>
-      </ol>
+      <h2 id="start">1. Start the app</h2>
+      <p>Choose one option.</p>
 
-      <h2 id="get-app">Get the app</h2>
+      <h3 id="codespaces">Option A: GitHub Codespaces</h3>
+      <p>Runs in your browser. Nothing to install.</p>
       <ol>
-        <li><a class="button" href="packages/siqo-shopify-app-0.1.0.zip" download>Download the Shopify app ZIP</a> and unzip it. <a href="packages/SHA256SUMS.txt">SHA-256 checksums</a></li>
-        <li>Open a terminal in the folder that contains the extracted app.
-          <pre tabindex="0"><code>cd siqo-shopify-app
-npm install</code></pre>
+        <li><a class="button" href="https://codespaces.new/siqo-labs/siqo-payment-gateway-sdk-frontend?quickstart=1">Open in GitHub Codespaces</a> and sign in to GitHub.</li>
+        <li>Wait about two minutes while it prepares the app. Then run this in the terminal:
+          <pre tabindex="0"><code>bash .devcontainer/shopify-demo.sh</code></pre>
         </li>
+        <li>Open the Shopify login link it prints and approve the sign-in. Keep the Codespaces tab open while you test.</li>
       </ol>
+      <p>Personal GitHub accounts get 120 free core hours a month, which is 60 hours on the standard 2-core machine. Stop the codespace when you finish so it doesn’t use your hours. <a href="https://docs.github.com/en/billing/concepts/product-billing/github-codespaces">Codespaces pricing</a></p>
 
-      <h2 id="install">Run and install</h2>
+      <h3 id="mac">Option B: Your Mac</h3>
+      <p>Needs Node.js 22.12 or later and Git.</p>
       <ol>
-        <li>Use your app’s client ID and development store domain in this command.
-          <pre tabindex="0"><code>npm run demo -- --client-id &lt;ID&gt; --store &lt;store&gt;.myshopify.com</code></pre>
+        <li>Run this in Terminal:
+          <pre tabindex="0"><code>git clone https://github.com/siqo-labs/siqo-payment-gateway-sdk-frontend.git
+cd siqo-payment-gateway-sdk-frontend
+bash .devcontainer/shopify-demo.sh</code></pre>
         </li>
-        <li>Open the login link printed by Shopify CLI and sign in to your Partner account.</li>
-        <li>Keep the CLI running. It opens a public HTTPS tunnel and prints a preview link. Open the link, or press <kbd>p</kbd> in the CLI, then install the app from Shopify Admin.</li>
+        <li>Open the Shopify login link it prints and approve the sign-in. Keep Terminal open while you test.</li>
       </ol>
 
-      <h2 id="connect">Connect to SIQO staging</h2>
+      <h2 id="open">2. Open SIQO in the demo store</h2>
       <ol>
-        <li>On the SIQO setup page, enter the SIQO Business account name. Under <strong>Sandbox (test orders)</strong>, enter the staging API key, API secret, and webhook signing secret.</li>
+        <li>Wait until the terminal shows <strong>Ready, watching for changes in your app</strong>.</li>
+        <li><a class="button" href="https://admin.shopify.com/store/siqo-test-shop/apps/b933be626a5556fa35e9626172cedb49">Open SIQO in the demo store</a> or go to <strong>Apps → SIQO Payment Gateway</strong>.</li>
+        <li>If Shopify asks you to install or update the app, approve it.</li>
+      </ol>
+
+      <h2 id="connect">3. Connect to SIQO staging</h2>
+      <ol>
+        <li>On the SIQO setup page, enter the SIQO Business account name. Under <strong>Sandbox (test orders)</strong>, enter the API key, API secret, and webhook signing secret.</li>
         <li>Copy the sandbox webhook URL shown on that page into <a href="https://web-sandbox.siqo-stg.space">SIQO Business</a>, then click <strong>Save</strong>.</li>
-        <li>Look for <strong>Sandbox (test orders): connected</strong> and a count of available coins. That message confirms the app reached SIQO staging with your keys.</li>
+        <li>Look for <strong>Sandbox (test orders): connected</strong> and a count of available coins. That confirms the app reached SIQO staging with your keys.</li>
       </ol>
 
-      <h2 id="checkout">Checkout availability</h2>
-      <div class="notice"><p>SIQO appears in Shopify checkout once Shopify approves SIQO as a Payments Partner and the payments app is approved and enabled for the store. Until then, this guide verifies app installation, setup, and the live SIQO staging connection.</p></div>
+
+      <h2 id="own-store">Use your own store</h2>
+      <p>To install SIQO on your own <a href="https://shopify.dev/docs/apps/build/stores/development-stores">development store</a>, create an app in the <a href="https://dev.shopify.com/dashboard">Shopify Dev Dashboard</a> and copy its client ID. Then start the app with both values:</p>
+      <pre tabindex="0"><code>SIQO_SHOPIFY_CLIENT_ID=&lt;client ID&gt; SIQO_SHOPIFY_STORE=&lt;store&gt;.myshopify.com bash .devcontainer/shopify-demo.sh</code></pre>
 
       <h2 id="troubleshoot">Troubleshoot</h2>
       <ul>
-        <li>If App Dev GraphQL reports <code>INTERNAL_SERVER_ERROR</code> when loading the offsite payments extension, check whether your Partner account has payments access. <a href="https://community.shopify.dev/t/internal-server-error-when-run-shopify-app-dev/24864">Shopify CLI error report</a></li>
-        <li>If the install link stops working, keep the CLI running and open the preview link for the current tunnel.</li>
-        <li>If SIQO rejects the connection, check that the API key and API secret belong to staging and that <code>SIQO_SANDBOX_BASE_URL</code> still points to the staging API.</li>
+        <li><strong>Could not find store</strong>: your Shopify account isn’t in the SIQO organization yet. Ask the SIQO team to add you.</li>
+        <li><strong>Requires two-factor authentication</strong>: sign out of Shopify, sign back in with your passkey or authenticator app, then run the start command again.</li>
+        <li><strong>The app page doesn’t load</strong>: check that the terminal is still running. The public link changes each time the app starts, and the demo store follows the newest one.</li>
+        <li><strong>SIQO rejects the connection</strong>: check that the API key and secret are from SIQO Business sandbox, not production.</li>
       </ul>
     </article>
     <aside aria-label="On this page">
       <strong>On this page</strong>
       <ul>
-        <li><a href="#requirements">Before you start</a></li>
-        <li><a href="#partners">Prepare in Shopify Partners</a></li>
-        <li><a href="#get-app">Get the app</a></li>
-        <li><a href="#install">Run and install</a></li>
-        <li><a href="#connect">Connect to SIQO staging</a></li>
-        <li><a href="#checkout">Checkout availability</a></li>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#start">Start the app</a></li>
+        <li><a href="#open">Open SIQO</a></li>
+        <li><a href="#connect">Connect to staging</a></li>
+        <li><a href="#own-store">Use your own store</a></li>
         <li><a href="#troubleshoot">Troubleshoot</a></li>
       </ul>
     </aside>
