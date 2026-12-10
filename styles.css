@@ -69,7 +69,7 @@ code, pre { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; fo
 code { overflow-wrap: anywhere; }
 p code, li code { background: var(--raised); padding: .1em .2em; border-radius: .2em; }
 pre { overflow: auto; max-width: 100%; padding: 1rem; border-radius: 16px; background: var(--dark-canvas); color: var(--on-accent); line-height: 1.55; tab-size: 2; }
-pre code { overflow-wrap: normal; }
+pre code { overflow-wrap: normal; background: none; padding: 0; }
 figcaption { margin-top: .45rem; color: var(--muted); }
 figure { margin: 1.1rem 0; }
 img { max-width: 100%; height: auto; display: block; }
