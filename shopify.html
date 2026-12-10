@@ -22,6 +22,10 @@
     <article>
       <h1>Try SIQO on Shopify</h1>
       <p class="lede">Add SIQO Payment Gateway to the SIQO demo store, Siqo Test Shop. You only need a browser.</p>
+      <ul>
+        <li><strong>The shop</strong>: <a href="https://siqo-test-shop.myshopify.com">siqo-test-shop.myshopify.com</a>, what buyers see. Ask the SIQO team for the store password.</li>
+        <li><strong>The SIQO app</strong>: the setup page inside Shopify Admin. It runs only while the SIQO team has it switched on.</li>
+      </ul>
 
       <h2 id="access">1. Get access</h2>
       <ol>
@@ -54,9 +58,24 @@
       </ul>
 
       <h2 id="team">For the SIQO team</h2>
-      <p>Keep the app running while people test. <a href="https://codespaces.new/siqo-labs/siqo-payment-gateway-sdk-frontend?quickstart=1">Open in GitHub Codespaces</a>, or clone this repository on a Mac, then run:</p>
-      <pre tabindex="0"><code>bash .devcontainer/shopify-demo.sh</code></pre>
-      <p>In Codespaces, after <strong>Ready</strong>, open the <strong>Ports</strong> tab, right-click port <strong>4040</strong>, and choose <strong>Port Visibility → Public</strong>. Shopify and SIQO can’t reach the app until you do.</p>
+      <p>Switch the app on before people test, and stop it when they finish. Use either option. Only run one at a time.</p>
+      <h3 id="team-codespaces">GitHub Codespaces</h3>
+      <ol>
+        <li><a href="https://codespaces.new/siqo-labs/siqo-payment-gateway-sdk-frontend?quickstart=1">Open in GitHub Codespaces</a>, or start your existing codespace from <a href="https://github.com/codespaces">github.com/codespaces</a>.</li>
+        <li>In the terminal, run <code>bash .devcontainer/shopify-demo.sh</code> and approve the Shopify login.</li>
+        <li>After <strong>Ready</strong>, open the <strong>Ports</strong> tab, right-click port <strong>4040</strong>, and choose <strong>Port Visibility → Public</strong>. You only need to do this once per codespace.</li>
+      </ol>
+      <p>The codespace stops after 30 minutes without activity. Personal GitHub accounts get 60 free hours a month on the standard machine.</p>
+      <h3 id="team-mac">Your Mac</h3>
+      <ol>
+        <li>Install Node.js 22.12 or later.</li>
+        <li>Run:
+          <pre tabindex="0"><code>git clone https://github.com/siqo-labs/siqo-payment-gateway-sdk-frontend.git
+cd siqo-payment-gateway-sdk-frontend
+bash .devcontainer/shopify-demo.sh</code></pre>
+        </li>
+        <li>Approve the Shopify login. Shopify creates a public link for the app automatically, so Shopify and SIQO webhooks reach your Mac. Keep Terminal open and your Mac awake while people test.</li>
+      </ol>
     </article>
     <aside aria-label="On this page">
       <strong>On this page</strong>
